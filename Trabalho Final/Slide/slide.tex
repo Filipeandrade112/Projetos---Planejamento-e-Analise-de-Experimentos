@@ -157,7 +157,7 @@
         \node[pbox, draw=corHFSS!85!black, fill=corHFSS!10] (p2) at (0, 0.9) {
             \textcolor{corHFSS!85!black}{\textbf{\small Consolidado (1990)}}\\[3pt]
             \footnotesize \textbf{Ansys HFSS (FEM)}\\[2pt]
-            \scriptsize Padrão-ouro da indústria\\para simulação de RF
+            \scriptsize Amplamente utilizado na indústria para simulação de RF
         };
 
         \node[pbox, draw=corTidy!90!black, fill=corTidy!10] (p3) at (5.05, 0.9) {
@@ -175,7 +175,7 @@
         \footnotesize
         \begin{itemize}\setlength{\itemsep}{5pt}
             \item \textbf{Motivação (Lacuna):} Recente expansão do \textbf{Tidy3D} (FDTD) para problemas de RF, coexistindo com o consolidado \textbf{HFSS} (FEM) e o \textbf{Modelo Analítico}.
-            \item \textbf{Pergunta do Experimento:} \textit{``Os três métodos (\textbf{HFSS}, \textbf{Tidy3D} e \textbf{Modelo Analítico}) produzem resultados estatisticamente equivalentes na resolução de circuitos de RF?''}
+            \item \textbf{Pergunta do Experimento:} \textit{``Os três métodos (\textbf{HFSS}, \textbf{Tidy3D} e \textbf{Modelo Analítico}) produzem resultados estatisticamente que diferem entre si na resolução de circuitos de RF?''}
         \end{itemize}
     \end{block}
 \end{frame}
@@ -224,8 +224,8 @@
 
         % Caixa central de objetivo mais abaixo (maior distância dos quadros)
         \node[draw=meuvermelho, line width=1.1pt, fill=gray!6, rounded corners=4pt, minimum width=13.9cm, minimum height=1.45cm, align=center, inner sep=4pt] (obj) at (0, -2.55) {
-            \small \textbf{Objetivo do Experimento: Testar a Equivalência entre os 3 Métodos ($a = 3$)}\\[3pt]
-            \footnotesize Avaliar simultaneamente se \textbf{HFSS}, \textbf{Tidy3D} e \textbf{Analítico} são equivalentes ({$H_0: \tau_1 = \tau_2 = \tau_3 = 0$}),\\
+            \small \textbf{Objetivo do Experimento: Testar Diferenças entre os 3 Métodos ($a = 3$)}\\[3pt]
+            \footnotesize Avaliar simultaneamente se \textbf{HFSS}, \textbf{Tidy3D} e \textbf{Analítico} diferem entre si ({$H_0: \tau_1 = \tau_2 = \tau_3 = 0$}),\\
             \footnotesize isolando os \textbf{5 circuitos} em blocos ($b = 5$) com \textbf{2 réplicas dielétricas} por bloco ($N = 30$).
         };
 
@@ -385,7 +385,7 @@
             \begin{tcolorbox}[colback=gray!8, colframe=meuvermelho!75!black, boxrule=0.6pt, arc=2pt, boxsep=2pt, left=2pt, right=2pt, top=2pt, bottom=2pt]
                 \centering \tiny
                 \textbf{Padronização Adimensional e Resíduo ($15\text{ GL}$):}\\[2pt]
-                $y_{ijk} = \dfrac{M_{ijk} - M_{\text{ref},jk}}{M_{\text{ref},jk}}$ \quad $\Rightarrow$ \quad $y_{ijk} = \mu + \tau_i + \beta_j + (\tau\beta)_{ij} + \epsilon_{ijk}$
+                $y_{ijk} = 100 \times \dfrac{M_{ijk} - M_{\text{ref},jk}}{M_{\text{ref},jk}}$ \quad $\Rightarrow$ \quad $y_{ijk} = \mu + \tau_i + \beta_j + (\tau\beta)_{ij} + \epsilon_{ijk}$
             \end{tcolorbox}
         \end{column}
 
@@ -488,8 +488,8 @@
 
         % Hipóteses na base
         \node[draw=meuvermelho, line width=0.9pt, fill=azulclaro!50, rounded corners=4pt, minimum width=13.6cm, inner sep=5pt, align=center] (hip) at (0, -2.25) {
-            \footnotesize \textbf{Hipóteses do Teste ANOVA Global ($F_0 = MS_{\text{Métodos}} / MS_{\text{Erro}}$):}\\[2pt]
-            \footnotesize $H_0: \tau_{\text{HFSS}} = \tau_{\text{Tidy3D}} = \tau_{\text{Analítico}} = 0$ \quad (Os 3 métodos são equivalentes) \qquad vs. \qquad $H_1: \exists\, \tau_i \neq 0$ \quad (Ao menos um difere)
+            \footnotesize \textbf{Hipóteses do Teste ANOVA ($F_0 = MS_{\text{Métodos}} / MS_{\text{Erro}}$):}\\[2pt]
+            \footnotesize $H_0: \tau_{\text{HFSS}} = \tau_{\text{Tidy3D}} = \tau_{\text{Analítico}} = 0$ \quad (Os 3 métodos não diferem) \qquad vs. \qquad $H_1: \exists\, \tau_i \neq 0$ \quad (Ao menos um difere)
         };
 
         \draw[arr] (ssm.south) -- (ssm.south |- hip.north);
@@ -517,7 +517,7 @@
         \footnotesize
         \begin{itemize}\setlength{\itemsep}{4pt}
             \item \textbf{Padronização e Réplicas ($N=30$):} Uso de 1 métrica normalizada ($y_{ijk}$) por circuito e $n=2$ dielétricos por bloco, garantindo escala adimensional única ($\bar{y}_{i\cdot\cdot}$) e $15\text{ GL}$ para o erro residual.
-            \item \textbf{Resultado Esperado:} Isolar o efeito dos circuitos ($SS_{\text{Blocos}}$) e testar simultaneamente se os \textbf{3 métodos} (\textbf{HFSS}, \textbf{Tidy3D} e \textbf{Modelo Analítico}) são estatisticamente equivalentes entre si.
+            \item \textbf{Resultado Esperado:} Isolar o efeito dos circuitos ($SS_{\text{Blocos}}$) e testar simultaneamente se os \textbf{3 métodos} (\textbf{HFSS}, \textbf{Tidy3D} e \textbf{Modelo Analítico}) são estatisticamente diferentes entre si.
         \end{itemize}
     \end{block}
 \end{frame}

@@ -17,7 +17,7 @@
 \usepackage{multirow}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
-\usepackage{tcolorbox}
+\usepackage[most]{tcolorbox}
 \usepackage{amsmath,amssymb}
 
 % Paleta oficial do experimento (idêntica ao slide.tex)
@@ -29,25 +29,30 @@
 \definecolor{verdeclaro}{HTML}{EAFAEA}
 \definecolor{vermelhoclaro}{HTML}{FFF0F0}
 
-% Moldura compacta para os 5 circuitos no Slide 3
+% Moldura compacta para os 5 circuitos no Slide 4
 \newcommand{\minicircuito}[2]{%
     \begin{tcolorbox}[
         colback=white, colframe=meuvermelho!85!black, boxrule=0.8pt, arc=3pt,
         boxsep=1.5pt, left=2pt, right=2pt, top=2.5pt, bottom=2.5pt
     ]
         \centering
-        \includegraphics[width=0.96\textwidth, height=1.85cm, keepaspectratio]{Imagens/#1}\\[2pt]
+        \includegraphics[width=0.96\textwidth, height=1.50cm, keepaspectratio]{Imagens/#1}\\[2pt]
         \scriptsize \textbf{#2}
     \end{tcolorbox}%
 }
 
-% Faixa de síntese / destaque do ponto principal no topo do slide
+% Faixa de síntese no topo do slide (barra vertical vermelha à esquerda)
 \newcommand{\destaque}[1]{%
     \begin{tcolorbox}[
-        colback=vermelhoclaro!55, colframe=meuvermelho!75!black, boxrule=0.6pt, arc=3pt,
-        boxsep=1.5pt, left=6pt, right=6pt, top=2.5pt, bottom=2.5pt
+        enhanced,
+        colback=vermelhoclaro!70,
+        colframe=vermelhoclaro!70,
+        borderline west={3.2pt}{0pt}{meuvermelho},
+        sharp corners,
+        boxrule=0pt,
+        boxsep=2pt, left=8pt, right=6pt, top=3.5pt, bottom=3.5pt
     ]
-        \centering \footnotesize \textbf{#1}
+        \small \textbf{#1}
     \end{tcolorbox}%
 }
 
@@ -65,7 +70,7 @@
     Disciplina: Planejamento e Análise de Experimentos \\
     Programa de Pós-Graduação em Engenharia Elétrica (PPGEE), UFMG
 }
-\date[30 de novembro de 2026]{30 de novembro de 2026}
+\date[1 de dezembro de 2026]{1 de dezembro de 2026}
 
 % Logos reais na capa (modelo slide.tex)
 \titlegraphic{
@@ -89,18 +94,21 @@
 \end{frame}
 
 % ==========================================
-% SLIDE 2: CONTEXTUALIZAÇÃO E PROBLEMA
+% SLIDE 2: MOTIVAÇÃO
 % ==========================================
-\begin{frame}{Contextualização e Problema de Pesquisa}
+\begin{frame}{Motivação}
+    \destaque{O Tidy3D chegou à RF recentemente: ele concorda com o HFSS, já consolidado?}
+
+    \vspace{0.25cm}
     \centering
-    \begin{tikzpicture}[scale=0.95, transform shape,
-        pbox/.style={draw, line width=1pt, rounded corners=4pt, text width=3.95cm, minimum height=2.35cm, align=center, inner sep=5pt},
+    \begin{tikzpicture}[scale=0.92, transform shape,
+        pbox/.style={draw, line width=1pt, rounded corners=4pt, text width=3.95cm, minimum height=2.25cm, align=center, inner sep=5pt},
         arr/.style={-{Stealth[length=2.6mm]}, line width=1.3pt, draw=meuvermelho}
     ]
         \node[pbox, draw=corAnalitico!90!black, fill=corAnalitico!8] (p1) at (-4.9, 0.5) {
             \textcolor{corAnalitico!90!black}{\textbf{\normalsize Teoria Clássica}}\\[4pt]
             \footnotesize \textbf{Modelo Analítico}\\[3pt]
-            \scriptsize Equações clássicas de RF;\\usado como referência de normalização
+            \scriptsize Dimensiona o circuito\\pela frequência de projeto
         };
 
         \node[pbox, draw=corHFSS!85!black, fill=corHFSS!8] (p2) at (0, 0.5) {
@@ -119,21 +127,65 @@
         \draw[arr] (p2.east) -- (p3.west);
     \end{tikzpicture}
 
-    \vspace{0.42cm}
+    \vspace{0.35cm}
     \begin{tcolorbox}[
         colback=gray!6, colframe=meuvermelho, boxrule=0.9pt, arc=4pt,
         left=10pt, right=10pt, top=7pt, bottom=7pt
     ]
         \small
-        \textbf{Objetivo:} investigar se \textcolor{corHFSS}{\textbf{HFSS}} e \textcolor{corTidy}{\textbf{Tidy3D}} diferem no desvio relativo da frequência de ressonância (normalizada pelo \textcolor{corAnalitico}{\textbf{Modelo Analítico}}) em cinco topologias clássicas de RF.\\[4pt]
-        {\footnotesize \textit{Nota: o Modelo Analítico serve apenas como base comum de comparação (não é padrão-ouro).}}
+        \textbf{Lacuna:} antes de usar o Tidy3D em projetos de RF, é preciso saber se ele chega aos mesmos resultados que o HFSS nos circuitos clássicos.
     \end{tcolorbox}
 \end{frame}
 
 % ==========================================
-% SLIDE 3: OS 5 CIRCUITOS, BLOCOS E RESPOSTA
+% SLIDE 3: PERGUNTA DE PESQUISA
 % ==========================================
-\begin{frame}{Dispositivos Avaliados, Blocos e Variável Resposta}
+\begin{frame}{Pergunta de Pesquisa}
+    \destaque{HFSS e Tidy3D chegam à mesma frequência de ressonância nos cinco circuitos?}
+
+    \vspace{0.22cm}
+    \begin{columns}[T]
+        \begin{column}{0.59\textwidth}
+            \begin{tcolorbox}[
+                colback=azulclaro!55, colframe=meuvermelho, boxrule=0.85pt, arc=4pt,
+                left=7pt, right=7pt, top=7pt, bottom=7pt
+            ]
+                \footnotesize
+                \begin{enumerate}\setlength{\itemsep}{8pt}
+                    \item \textcolor{corHFSS}{\textbf{HFSS}} e \textcolor{corTidy}{\textbf{Tidy3D}} diferem no desvio médio em relação ao Analítico? \textcolor{gray!75!black}{(Fator A)}
+                    \item O desvio em relação ao Analítico depende do circuito? \textcolor{gray!75!black}{(Fator B)}
+                    \item A diferença entre HFSS e Tidy3D depende do circuito? \textcolor{gray!75!black}{(interação)}
+                \end{enumerate}
+            \end{tcolorbox}
+
+            \vspace{0.18cm}
+            {\footnotesize \textbf{Por que o circuito:} as simplificações do Analítico variam com a topologia.}
+        \end{column}
+
+        \begin{column}{0.38\textwidth}
+            \begin{tcolorbox}[
+                colback=corAnalitico!8, colframe=corAnalitico!90!black, boxrule=0.85pt, arc=4pt,
+                left=8pt, right=8pt, top=8pt, bottom=8pt
+            ]
+                \small
+                \textcolor{corAnalitico!90!black}{\textbf{Modelo Analítico}}\\[6pt]
+                \footnotesize Fornece a frequência de projeto usada para \textbf{normalizar} os resultados.\\[8pt]
+                \textbf{Não é padrão-ouro:} o estudo mede concordância, não exatidão.
+            \end{tcolorbox}
+        \end{column}
+    \end{columns}
+
+    \vfill
+    {\scriptsize\textcolor{gray!70!black}{Na proposta: ``os três métodos são equivalentes?''. A ANOVA testa diferença; equivalência exige teste próprio (slide 10).}}
+\end{frame}
+
+% ==========================================
+% SLIDE 4: CIRCUITOS E VARIÁVEL RESPOSTA
+% ==========================================
+\begin{frame}{Circuitos e Variável Resposta}
+    \destaque{A resposta é o desvio da ressonância em relação ao Modelo Analítico.}
+
+    \vspace{0.15cm}
     \begin{columns}[T]
         \begin{column}{0.19\textwidth}\minicircuito{branchline.jpg}{Branch-Line}\end{column}
         \begin{column}{0.19\textwidth}\minicircuito{cavidade.jpg}{Cavidade}\end{column}
@@ -142,82 +194,76 @@
         \begin{column}{0.19\textwidth}\minicircuito{microfita.jpg}{Linha de Transm.}\end{column}
     \end{columns}
 
-    \vspace{0.25cm}
+    \vspace{0.16cm}
     \begin{columns}[c]
-        \begin{column}{0.53\textwidth}
+        \begin{column}{0.51\textwidth}
             \begin{tcolorbox}[
                 colback=verdeclaro!80, colframe=meuvermelho, boxrule=0.85pt, arc=4pt,
-                left=8pt, right=8pt, top=7pt, bottom=7pt
+                left=8pt, right=8pt, top=5pt, bottom=5pt
             ]
                 \centering
-                \small $y_{ijk} = 100 \cdot \dfrac{M_{ijk} - M_{\text{ref},jk}}{|M_{\text{ref},jk}|}$\\[6pt]
-                \footnotesize $M_{ijk}$: ressonância simulada no mínimo de $|S_{11}|$ (GHz)\\
-                $M_{\text{ref},jk}$: frequência de referência (\textcolor{corAnalitico}{\textbf{Modelo Analítico}})
+                \small $y_{ijk} = 100 \cdot \dfrac{M_{ijk} - M_{\text{ref},jk}}{|M_{\text{ref},jk}|}$\\[5pt]
+                \footnotesize $M_{ijk}$: ressonância no mínimo de $|S_{11}|$\\
+                $M_{\text{ref},jk}$: ressonância no mínimo de $|S_{11}|$ (\textcolor{corAnalitico}{\textbf{Analítico}})
             \end{tcolorbox}
         \end{column}
 
-        \begin{column}{0.44\textwidth}
+        \begin{column}{0.46\textwidth}
             \small
-            \begin{itemize}\setlength{\itemsep}{8pt}
+            \begin{itemize}\setlength{\itemsep}{6pt}
                 \item \textcolor{corBloco}{\textbf{Bloco 1:}} FR-4 ($\varepsilon_r = 4{,}4$) e ar
                 \item \textcolor{corBloco}{\textbf{Bloco 2:}} RO3010 ($\varepsilon_r = 10{,}2$) e rutila
-                \item $y = 0$: concordância exata com a referência analítica
+                \item $y = 0$: igual ao Analítico
             \end{itemize}
         \end{column}
     \end{columns}
 
     \vfill
-    {\scriptsize\textcolor{gray!70!black}{Todos os cinco circuitos foram padronizados na mesma grandeza física (frequência em GHz).}}
+    {\scriptsize\textcolor{gray!70!black}{Na proposta, cada circuito tinha uma métrica própria ($f$, $Z_0$, $|S_{21}|$, $|S_{31}|$); mudança explicada no slide 5.}}
 \end{frame}
 
 % ==========================================
-% SLIDE 4: REVISÃO DO PLANEJAMENTO EXPERIMENTAL
+% SLIDE 5: MUDANÇAS DESDE A PROPOSTA
 % ==========================================
-\begin{frame}{Revisão do Planejamento Experimental}
-    \destaque{Da proposta ao trabalho final, seis pontos do desenho foram corrigidos}
+\begin{frame}{Mudanças desde a Proposta}
+    \destaque{Seis pontos do desenho foram corrigidos, todos previsíveis no planejamento.}
 
-    \vspace{0.18cm}
+    \vspace{0.16cm}
     \centering
-    \renewcommand{\arraystretch}{1.20}
+    \renewcommand{\arraystretch}{1.22}
     \resizebox{\textwidth}{!}{%
     \begin{tabular}{l l >{\columncolor{vermelhoclaro!55}}l l}
         \toprule
-        & \textbf{Proposta (10/11)} & \textbf{Trabalho final} & \textbf{Motivo técnico} \\
+        & \textbf{Proposta (10/11)} & \textbf{Trabalho final} & \textbf{Por quê} \\
         \midrule
-        Hipótese & Equivalência dos 3 métodos & Diferença entre HFSS e Tidy3D & ANOVA testa diferença; Analítico passa a referência \\
-        Analítico & Nível do fator ($a = 3$) & Zero da escala (referência) & $y = 0$ por construção gera variância nula \\
-        Circuitos & Blocos ($b = 5$) & Fator B (5 níveis) & Permite testar a interação Simulador $\times$ Circuito \\
-        Dielétricos & Réplicas ($n = 2$) & \textcolor{corBloco}{\textbf{Blocos}} ($r = 2$) & Troca de material gera variação sistemática \\
-        Métrica & $f$, $Z_0$, $|S_{21}|$, $|S_{31}|$ & Mínimo de $|S_{11}|$ (GHz) & Mesma grandeza; desvio percentual em dB é instável \\
-        Análise & ANOVA e pós-teste (15 GL) & RCBD + testes de robustez (9 GL) & Heterocedasticidade; com $a=2$ dispensa pós-teste \\
+        Pergunta & 3 métodos equivalentes? & HFSS e Tidy3D diferem? & Só os simuladores seguem no Fator A \\
+        Fator A & HFSS, Tidy3D e Analítico & HFSS e Tidy3D & Analítico virou o zero da escala: $y = 0$, variância nula \\
+        Circuitos & Blocos ($b = 5$), com interação & Fator B (5 níveis) & Simplificações do Analítico mudam com o circuito \\
+        Dielétricos & Réplicas ($n = 2$) & \textcolor{corBloco}{\textbf{Blocos}} ($r = 2$) & Variação sistemática, não aleatória \\
+        Métrica & $f$, $Z_0$, $|S_{21}|$, $|S_{31}|$ & Mínimo de $|S_{11}|$ & Mesma grandeza; desvio percentual em dB é instável \\
+        Análise & ANOVA fatorial e comparações múltiplas (15 GL) & ANOVA fatorial com blocos (9 GL) & Com 2 níveis, o teste $F$ já compara o único par \\
         \bottomrule
     \end{tabular}%
     }
 
-    \vspace{0.25cm}
-    \begin{tcolorbox}[
-        colback=gray!6, colframe=meuvermelho!85!black, boxrule=0.75pt, arc=4pt,
-        left=8pt, right=8pt, top=5pt, bottom=5pt
-    ]
-        \footnotesize
-        Revisão motivada por problemas estruturais do desenho (não pelos valores observados); ela \textbf{reduziu} a significância do simulador ($p$: $0{,}0498 \rightarrow 0{,}535$). Montgomery (2013); Kerr (1998).
-    \end{tcolorbox}
+    \vfill
+    {\scriptsize\textcolor{gray!70!black}{Revisão feita após rodar a análise da proposta; ela \textbf{reduziu} a significância do simulador ($p$: $0{,}0498 \rightarrow 0{,}535$). Kerr (1998).}}
 \end{frame}
 
 % ==========================================
-% SLIDE 5: DIMENSIONAMENTO E PODER ESTATÍSTICO
+% SLIDE 6: MODELO E TAMANHO AMOSTRAL
 % ==========================================
-\begin{frame}{Dimensionamento e Poder Estatístico}
-    \destaque{Com dois blocos ($r = 2$), o experimento detecta diferenças a partir de $1{,}4\,\sigma$ ($\approx 7{,}3$ p.p.)}
+\begin{frame}{Modelo e Tamanho Amostral}
+    \destaque{Com dois blocos, o experimento detecta diferenças a partir de $1{,}4\,\sigma$ (cerca de 7 pontos percentuais).}
 
-    \vspace{0.06cm}
+    \vspace{0.04cm}
     \begin{columns}[c]
-        \begin{column}{0.52\textwidth}
+        \begin{column}{0.48\textwidth}
             \centering
             \includegraphics[width=\textwidth]{Imagens/Resultados_final/fig_poder.png}
         \end{column}
 
-        \begin{column}{0.43\textwidth}
+        \begin{column}{0.44\textwidth}
             \begin{tcolorbox}[
                 colback=gray!6, colframe=meuvermelho, boxrule=0.8pt, arc=4pt,
                 left=5pt, right=5pt, top=4pt, bottom=4pt
@@ -232,7 +278,7 @@
                 \item Simulação determinística: só a troca de bloco gera variação
                 \item Erro: $(ab - 1)(r - 1) = 9\text{ GL}$
                 \item $r = 2$ fixado pelo custo computacional
-                \item Com $\hat{\sigma} = 5{,}21$: poder $0{,}80$ para $\ge 7{,}3\text{ p.p.}$
+                \item Com $\hat{\sigma} = 5{,}21$: detecta diferenças $\ge 7{,}3\text{ p.p.}$
             \end{itemize}
         \end{column}
     \end{columns}
@@ -242,12 +288,12 @@
 \end{frame}
 
 % ==========================================
-% SLIDE 6: RESULTADOS DA ANOVA
+% SLIDE 7: ANOVA FATORIAL COM BLOCOS
 % ==========================================
-\begin{frame}{Resultados da ANOVA Fatorial com Blocos}
-    \destaque{Apenas o circuito afeta o desvio: simulador e interação não são significativos}
+\begin{frame}{ANOVA Fatorial com Blocos}
+    \destaque{Só o circuito afeta o desvio; simulador e interação não são significativos.}
 
-    \vspace{0.10cm}
+    \vspace{0.08cm}
     \begin{columns}[c]
         \begin{column}{0.58\textwidth}
             \centering
@@ -256,26 +302,26 @@
 
         \begin{column}{0.39\textwidth}
             \small \textbf{ANOVA fatorial com blocos}\\
-            {\footnotesize ($\alpha = 0{,}05$, $N = 20$, $R^2 = 0{,}888$)}
+            {\footnotesize ($\alpha = 0{,}05$)}
 
             \vspace{0.18cm}
             \begin{tcolorbox}[colback=gray!6, colframe=gray!55, boxrule=0.75pt, arc=3pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
                 \footnotesize
-                \textbf{Simulador (A):} $p = 0{,}535$\\
+                \textbf{Simulador:} $p = 0{,}535$\\
                 {\scriptsize não rejeita $H_0$}
             \end{tcolorbox}
 
             \vspace{0.10cm}
             \begin{tcolorbox}[colback=vermelhoclaro!70, colframe=meuvermelho, boxrule=1.1pt, arc=3pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
                 \footnotesize
-                \textbf{Circuito (B):} $p = 0{,}0003$\\
-                {\scriptsize rejeita $H_0$ ($86\%$ da $SS_{\text{tot}}$)}
+                \textbf{Circuito:} $p = 0{,}0003$\\
+                {\scriptsize rejeita $H_0$}
             \end{tcolorbox}
 
             \vspace{0.10cm}
             \begin{tcolorbox}[colback=gray!6, colframe=gray!55, boxrule=0.75pt, arc=3pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
                 \footnotesize
-                \textbf{Interação (A $\times$ B):} $p = 0{,}923$\\
+                \textbf{Interação:} $p = 0{,}923$\\
                 {\scriptsize não rejeita $H_0$}
             \end{tcolorbox}
         \end{column}
@@ -283,12 +329,12 @@
 \end{frame}
 
 % ==========================================
-% SLIDE 7: ESTIMAÇÃO DA DIFERENÇA
+% SLIDE 8: DIFERENÇA ENTRE OS SIMULADORES
 % ==========================================
-\begin{frame}{Estimação da Diferença entre Simuladores}
-    \destaque{Diferença média HFSS $-$ Tidy3D de $-1{,}5$ p.p., com IC 95\% contendo o zero}
+\begin{frame}{Diferença entre os Simuladores}
+    \destaque{HFSS $-$ Tidy3D $= -1{,}5$ p.p., e o intervalo de confiança de 95\% contém o zero.}
 
-    \vspace{0.10cm}
+    \vspace{0.08cm}
     \begin{columns}[c]
         \begin{column}{0.59\textwidth}
             \centering
@@ -298,7 +344,7 @@
         \begin{column}{0.38\textwidth}
             \footnotesize
             \begin{itemize}\setlength{\itemsep}{10pt}
-                \item 9 de 10 diferenças ficam entre $-2{,}5$ e $+1{,}8\text{ p.p.}$
+                \item 9 de 10 diferenças entre $-2{,}5$ e $+1{,}8\text{ p.p.}$
                 \item Única exceção: Branch-Line em FR-4 (simulação conferida)
                 \item Sem esse par: $-0{,}40\text{ p.p.}$ ($p = 0{,}425$), mesma conclusão
             \end{itemize}
@@ -306,21 +352,21 @@
     \end{columns}
 
     \vfill
-    {\scriptsize\textcolor{gray!70!black}{Faixa sombreada: IC de 95\% da diferença entre as médias do Fator A ($n' = 10$, $\nu_E = 9$). Linha tracejada: média.}}
+    {\scriptsize\textcolor{gray!70!black}{Faixa: IC de 95\% da diferença entre as médias do Fator A ($n' = 10$, $\nu_E = 9$). Linha tracejada: média.}}
 \end{frame}
 
 % ==========================================
-% SLIDE 8: PREMISSAS E ANÁLISE DE ROBUSTEZ
+% SLIDE 9: VERIFICAÇÃO DAS PREMISSAS E ROBUSTEZ
 % ==========================================
-\begin{frame}{Verificação das Premissas e Análise de Robustez}
-    \destaque{A homoscedasticidade é violada entre circuitos, mas quatro procedimentos confirmam a conclusão}
+\begin{frame}{Verificação das Premissas e Robustez}
+    \destaque{A homoscedasticidade não se sustenta, mas os quatro procedimentos levam à mesma conclusão.}
 
-    \vspace{0.16cm}
+    \vspace{0.14cm}
     \begin{columns}[T]
         % Esquerda: Premissas
         \begin{column}{0.44\textwidth}
             \small \textbf{Verificação das premissas}
-            \vspace{0.15cm}
+            \vspace{0.14cm}
 
             \renewcommand{\arraystretch}{1.24}
             \resizebox{\textwidth}{!}{%
@@ -335,7 +381,7 @@
             \end{tabular}%
             }
 
-            \vspace{0.28cm}
+            \vspace{0.25cm}
             \footnotesize
             \begin{itemize}\setlength{\itemsep}{7pt}
                 \item Variância muda \textbf{entre circuitos}
@@ -346,7 +392,7 @@
         % Direita: 4 procedimentos
         \begin{column}{0.52\textwidth}
             \small \textbf{Fator A (simulador) por quatro procedimentos}
-            \vspace{0.15cm}
+            \vspace{0.14cm}
 
             \renewcommand{\arraystretch}{1.24}
             \resizebox{\textwidth}{!}{%
@@ -362,66 +408,62 @@
             \end{tabular}%
             }
 
-            \vspace{0.20cm}
+            \vspace{0.18cm}
             \begin{tcolorbox}[
-                colback=verdeclaro!75, colframe=corHFSS!85!black, boxrule=0.85pt, arc=3pt,
+                colback=vermelhoclaro!50, colframe=meuvermelho, boxrule=0.85pt, arc=3pt,
                 left=8pt, right=8pt, top=4.5pt, bottom=4.5pt
             ]
-                \footnotesize \textbf{Nenhum $p \le 0{,}05$:} não rejeita $H_0$ em nenhum procedimento
+                \footnotesize \textbf{Nenhum $p \le 0{,}05$:} não rejeita $H_0$
             \end{tcolorbox}
         \end{column}
     \end{columns}
 
     \vfill
-    {\scriptsize\textcolor{gray!70!black}{Teste da Permutação: troca apenas HFSS e Tidy3D dentro de cada circuito e bloco (Ernst, 2004).}}
+    {\scriptsize\textcolor{gray!70!black}{Teste da Permutação: troca só HFSS e Tidy3D dentro de cada circuito e bloco (Ernst, 2004).}}
 \end{frame}
 
 % ==========================================
-% SLIDE 9: CONCLUSÕES, RESSALVAS E PRÓXIMOS PASSOS
+% SLIDE 10: CONCLUSÕES
 % ==========================================
-\begin{frame}{Conclusões, Ressalvas e Próximos Passos}
-    \begin{columns}[T]
-        % Esquerda: Conclusões principais
-        \begin{column}{0.48\textwidth}
-            \begin{tcolorbox}[
-                colback=verdeclaro!60, colframe=corHFSS!85!black, boxrule=0.85pt, arc=3pt,
-                boxsep=3pt, left=6pt, right=6pt, top=5pt, bottom=5pt,
-                title={\small \textbf{Conclusões Principais}}
-            ]
-                \footnotesize
-                \begin{enumerate}\setlength{\itemsep}{10pt}
-                    \item \textbf{Sem evidência de diferença} entre \textcolor{corHFSS}{\textbf{HFSS}} e \textcolor{corTidy}{\textbf{Tidy3D}} ($-1{,}5\text{ p.p.}$; $p = 0{,}535$).
-                    \item \textbf{A topologia importa:} Cavidade $\approx 0\%$ vs.\ Divisor Wilkinson $\approx -23\%$ em relação à referência analítica nos dois simuladores.
-                    \item \textbf{Divisor Wilkinson:} recomenda-se rever o dimensionamento analítico dessa topologia antes de usá-lo como base.
-                \end{enumerate}
-            \end{tcolorbox}
+\begin{frame}{Conclusões}
+    \destaque{HFSS e Tidy3D concordam entre si; a concordância com o Analítico depende do circuito.}
+
+    \vspace{0.18cm}
+    \begin{columns}[c]
+        \begin{column}{0.52\textwidth}
+            \small
+            \begin{enumerate}\setlength{\itemsep}{11pt}
+                \item \textbf{Sem evidência de diferença} entre \textcolor{corHFSS}{\textbf{HFSS}} e \textcolor{corTidy}{\textbf{Tidy3D}} ($-1{,}5\text{ p.p.}$), nem de interação com o circuito
+                \item \textbf{O circuito importa:} Cavidade $\approx 0\%$; Divisor Wilkinson $\approx -23\%$ nos dois
+                \item \textbf{Wilkinson:} rever o dimensionamento analítico antes de usá-lo como base
+            \end{enumerate}
         \end{column}
 
-        % Direita: Ressalvas + Próximos Passos (dois quadradinhos padronizados)
-        \begin{column}{0.49\textwidth}
+        \begin{column}{0.45\textwidth}
             \begin{tcolorbox}[
-                colback=vermelhoclaro!55, colframe=meuvermelho, boxrule=0.85pt, arc=3pt,
-                boxsep=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt,
+                colback=vermelhoclaro!50, colframe=meuvermelho, boxrule=0.85pt, arc=3pt,
+                boxsep=2pt, left=5pt, right=5pt, top=3.5pt, bottom=3.5pt,
                 title={\footnotesize \textbf{Ressalvas}}
             ]
-                \scriptsize
-                \begin{itemize}\setlength{\itemsep}{3.5pt}
-                    \item Este é um \textbf{teste de diferenças}; não foram realizados testes formais de equivalência (ex.: TOST com margem $\delta^*$, Mathews 2010).
-                    \item \textbf{Não há padrão-ouro} experimental; logo, não é possível determinar qual método é fisicamente mais preciso.
+                \footnotesize
+                \begin{itemize}\setlength{\itemsep}{4pt}
+                    \item Teste de diferença: equivalência não foi testada
+                    \item Sem padrão-ouro: não se sabe qual método é mais exato
                 \end{itemize}
             \end{tcolorbox}
 
-            \vspace{0.10cm}
+            \vspace{0.14cm}
             \begin{tcolorbox}[
-                colback=azulclaro!60, colframe=corAnalitico!90!black, boxrule=0.85pt, arc=3pt,
-                boxsep=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt,
-                title={\footnotesize \textbf{Próximos Passos e Melhorias}}
+                colback=azulclaro!60, colframe=gray!65, coltitle=black, colbacktitle=gray!22,
+                boxrule=0.85pt, arc=3pt,
+                boxsep=2pt, left=5pt, right=5pt, top=3.5pt, bottom=3.5pt,
+                title={\footnotesize \textbf{Próximos passos}}
             ]
-                \scriptsize
-                \begin{itemize}\setlength{\itemsep}{3.5pt}
-                    \item Ampliar o número de conjuntos dielétricos ($r \ge 3$).
-                    \item Definir margem $\delta^*$ de engenharia e aplicar teste de equivalência (TOST).
-                    \item Medir protótipos físicos (VNA) para avaliar exatidão.
+                \footnotesize
+                \begin{itemize}\setlength{\itemsep}{4pt}
+                    \item Teste de equivalência com margem $\delta^*$
+                    \item Mais dielétricos (mais poder)
+                    \item Medição de protótipos fabricados
                 \end{itemize}
             \end{tcolorbox}
         \end{column}
@@ -429,7 +471,7 @@
 \end{frame}
 
 % ==========================================
-% SLIDE 10: REFERÊNCIAS BIBLIOGRÁFICAS
+% SLIDE 11: REFERÊNCIAS BIBLIOGRÁFICAS
 % ==========================================
 \begin{frame}{Referências Bibliográficas}
     \scriptsize
@@ -464,21 +506,21 @@
 \end{frame}
 
 % ==========================================
-% APÊNDICES (MANTÊM CONTAGEM 10/10 NO RODAPÉ)
+% APÊNDICES (MANTÊM CONTAGEM 11/11 NO RODAPÉ)
 % ==========================================
 \appendix
 
-\begin{frame}[noframenumbering]{Apêndice A: Registro da ANOVA da Proposta Original}
-    \destaque{Com o Modelo Analítico como nível, a ANOVA fatorial $3 \times 5$ inflaria o $F_0$}
+\begin{frame}[noframenumbering]{Apêndice A: Analítico como Nível do Fator}
+    \destaque{Com o Analítico como nível do fator, a ANOVA fatorial inflaria o $F$.}
 
-    \vspace{0.25cm}
+    \vspace{0.22cm}
     \begin{columns}[c]
         \begin{column}{0.55\textwidth}
             \small
             \begin{itemize}\setlength{\itemsep}{10pt}
                 \item 10 de 30 observações $= 0$ por construção
                 \item 5 células sem variância somam 5 GL ao erro sem somar SS
-                \item $MS_E$ cai de $26{,}81$ para $17{,}87$: o $F_0$ cresce artificialmente
+                \item $MS_E$ cai de $26{,}81$ para $17{,}87$: o $F_0$ cresce
                 \item Os 15 GL do erro eram todos efeitos do dielétrico
             \end{itemize}
         \end{column}
@@ -504,10 +546,10 @@
     \end{columns}
 \end{frame}
 
-\begin{frame}[noframenumbering]{Apêndice B: Comportamento do Teste da Permutação}
-    \destaque{O $p$ da permutação cai porque 84\% do resíduo não muda com a troca}
+\begin{frame}[noframenumbering]{Apêndice B: Valor-$p$ do Teste da Permutação}
+    \destaque{O $p$ cai porque 84\% da soma de quadrados do resíduo não muda com a troca de rótulos.}
 
-    \vspace{0.30cm}
+    \vspace{0.28cm}
     \small
     \begin{itemize}\setlength{\itemsep}{14pt}
         \item Trocar HFSS e Tidy3D na mesma geometria não altera a média de cada combinação de circuito e bloco
@@ -519,16 +561,16 @@
     {\scriptsize\textcolor{gray!70!black}{Ernst (2004)}}
 \end{frame}
 
-\begin{frame}[noframenumbering]{Apêndice C: Ausência de Pós-Teste entre Circuitos}
-    \destaque{Sem comparações múltiplas (Tukey), pois o $MS_E$ comum não representa cada circuito}
+\begin{frame}[noframenumbering]{Apêndice C: Comparações Múltiplas entre Circuitos}
+    \destaque{Não foram feitas, porque o quadrado médio do erro ($MS_E$) comum não representa cada circuito.}
 
-    \vspace{0.30cm}
+    \vspace{0.28cm}
     \small
     \begin{itemize}\setlength{\itemsep}{12pt}
         \item Tukey usaria o mesmo $MS_E$ para todos os circuitos
         \item Desvio padrão entre blocos: Divisor Wilkinson $\approx 10{,}5$; Cavidade $< 0{,}03$
         \item Um teste por circuito com a própria variância teria só 1 GL (dois blocos)
-        \item Por isso, a magnitude do desvio por circuito é apresentada de forma descritiva
+        \item Por isso, a magnitude por circuito é descritiva
     \end{itemize}
 
     \vfill
